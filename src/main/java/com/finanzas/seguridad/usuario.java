@@ -110,7 +110,7 @@ public class usuario {
             rs = pr.executeQuery();
             
             if(rs.next()) {
-                rolEncontrado = rs.getString("rol"); // Nos devuelve si es 'estudiante' o 'administrador'
+                rolEncontrado = rs.getString("rol");
             }
         } catch(Exception ex) {
             System.out.println("Error en login: " + ex.getMessage());
@@ -139,7 +139,7 @@ public class usuario {
             rs = pr.executeQuery();
             
             if(rs.next()) {
-                nombreEncontrado = rs.getString("nombre"); // Sacamos el nombre de la BD
+                nombreEncontrado = rs.getString("nombre");
             }
         } catch(Exception ex) {
             System.out.println("Error al obtener nombre: " + ex.getMessage());
