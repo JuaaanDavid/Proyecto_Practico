@@ -1,4 +1,4 @@
-package com.finanzas.controlador; // Cambia esto si usas otro nombre de paquete
+package com.finanzas.controlador;
 
 import java.io.IOException;
 import jakarta.servlet.ServletException;
@@ -19,21 +19,17 @@ public class validar extends HttpServlet {
         String correo = request.getParameter("correo");
         String clave = request.getParameter("clave");
         
-        // 2. Llamamos a nuestra clase usuario
         usuario usu = new usuario();
         String rol = usu.verificarUsuario(correo, clave);
-        
-        // 3. Tomamos decisiones basadas en el resultado
+   
         if(rol != null && !rol.equals("")) {
-            
-            // Limpiamos espacios vacíos y pasamos todo a minúsculas por seguridad
+
             String rolLimpio = rol.trim().toLowerCase(); 
             
             HttpSession sesion = request.getSession();
             sesion.setAttribute("usuarioLogueado", correo);
-            sesion.setAttribute("rolUsuario", rolLimpio); // Guardamos el rol limpio
-            
-            // Ahora acepta "admin" o "administrador" en cualquier formato
+            sesion.setAttribute("rolUsuario", rolLimpio);
+
             if(rolLimpio.equals("administrador") || rolLimpio.equals("admin")) {
                 response.sendRedirect("admin.jsp");
             } else {
